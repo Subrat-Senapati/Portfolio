@@ -194,6 +194,14 @@ html[data-theme="light"] .floating-badge {
   cursor: pointer;
 }
 
+.scroll-mouse {
+  width: 26px;
+  height: 42px;
+  border: 2px solid var(--glass-border);
+  border-radius: 20px;
+  position: relative;
+}
+
 .wheel {
   width: 4px;
   height: 8px;

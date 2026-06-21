@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
+import { achievements } from '../../data/portfolioData';
 import './Achievements.css';
 
 void motion;
@@ -9,23 +10,6 @@ const Achievements = () => {
     triggerOnce: true,
     threshold: 0.2,
   });
-
-  const achievements = [
-    {
-      icon: '🏆',
-      title: 'Lead-o-Mania Runner-up',
-      subtitle: 'GDG event out of 100+ participants',
-      detail:
-        'Recognized for strong technical problem-solving, presentation, and implementation quality under competitive time constraints.',
-    },
-    {
-      icon: '🥈',
-      title: 'Ranked 2nd Overall',
-      subtitle: 'Among 100+ participants',
-      detail:
-        'Achieved top placement by combining structured reasoning, clean architecture, and user-focused design decisions.',
-    },
-  ];
 
   return (
     <section id="achievements" className="section-padding achievements-section">
@@ -40,7 +24,7 @@ const Achievements = () => {
           <span className="section-label">Highlights</span>
           <h2 className="section-title">Achievements</h2>
           <p className="section-description mx-auto">
-            A quick snapshot of milestones that demonstrate impact, consistency, and technical depth.
+            Competitive milestones that reflect problem-solving ability, technical depth, and consistency.
           </p>
         </motion.div>
 
@@ -50,19 +34,20 @@ const Achievements = () => {
           animate={inView ? { opacity: 1 } : {}}
           transition={{ duration: 0.4, delay: 0.15 }}
         >
-          {achievements.map((a, idx) => (
+          {achievements.map((achievement) => (
             <motion.div
-              key={idx}
+              key={achievement.title}
               className="achievement-card glass-card"
               initial={{ opacity: 0, y: 18 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: idx * 0.12 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
               whileHover={{ y: -8 }}
             >
-              <div className="achievement-icon">{a.icon}</div>
-              <h3 className="achievement-title">{a.title}</h3>
-              <p className="achievement-subtitle">{a.subtitle}</p>
-              <p className="achievement-detail">{a.detail}</p>
+              <div className="achievement-icon">{achievement.icon}</div>
+              <span className="achievement-date">{achievement.date}</span>
+              <h3 className="achievement-title">{achievement.title}</h3>
+              <p className="achievement-subtitle">{achievement.subtitle}</p>
+              <p className="achievement-detail">{achievement.detail}</p>
             </motion.div>
           ))}
         </motion.div>
@@ -72,4 +57,3 @@ const Achievements = () => {
 };
 
 export default Achievements;
-
